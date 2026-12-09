@@ -21,11 +21,14 @@ import {
   History,
   Mail,
   Menu,
+  Moon,
   Quote,
+  Sun,
   X,
 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { SiGooglescholar } from "react-icons/si";
+import { SiGooglescholar, SiOrcid } from "react-icons/si";
+import { Analytics } from "@vercel/analytics/react";
 import {
   academicProjects,
   affiliationLinks,
@@ -42,6 +45,7 @@ import {
   type Publication,
 } from "./data";
 import MergeGame from "./MergeGame";
+import EasterEgg, { EASTER_EGG_EVENT } from "./EasterEgg";
 
 /* =====================================================
    SHARED BUILDING BLOCKS
@@ -159,6 +163,7 @@ const socialLinks = [
   { href: links.github, label: "GitHub", icon: <FaGithub size={19} />, external: true },
   { href: links.linkedin, label: "LinkedIn", icon: <FaLinkedin size={19} />, external: true },
   { href: links.scholar, label: "Google Scholar", icon: <SiGooglescholar size={18} />, external: true },
+  { href: links.orcid, label: "ORCID", icon: <SiOrcid size={18} />, external: true },
   { href: links.email ? `mailto:${links.email}` : "", label: "Email", icon: <Mail size={19} />, external: false },
 ].filter((link) => link.href);
 
@@ -206,6 +211,51 @@ function useCycle(length: number, ms: number) {
     return () => clearInterval(timer);
   }, [length, ms]);
   return index;
+}
+
+/** Light / dark theme, remembered per visitor. */
+function useTheme() {
+  const [dark, setDark] = useState(() =>
+    typeof document !== "undefined" && document.documentElement.classList.contains("dark"),
+  );
+
+  const toggle = () => {
+    const next = !dark;
+    setDark(next);
+    document.documentElement.classList.toggle("dark", next);
+    try {
+      localStorage.setItem("theme", next ? "dark" : "light");
+    } catch {
+      /* private mode: still works for this visit */
+    }
+  };
+
+  return { dark, toggle };
+}
+
+function ThemeToggle({ dark, toggle }: { dark: boolean; toggle: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+      title={dark ? "Light mode" : "Dark mode"}
+      className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-plum/40 hover:text-plum"
+    >
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={dark ? "sun" : "moon"}
+          initial={{ opacity: 0, rotate: -90, scale: 0.6 }}
+          animate={{ opacity: 1, rotate: 0, scale: 1 }}
+          exit={{ opacity: 0, rotate: 90, scale: 0.6 }}
+          transition={{ duration: 0.2 }}
+          className="flex"
+        >
+          {dark ? <Sun size={16} /> : <Moon size={16} />}
+        </motion.span>
+      </AnimatePresence>
+    </button>
+  );
 }
 
 const sectionIds = navLinks.map((l) => l.href.slice(1));
@@ -259,8 +309,8 @@ function PublicationCard({
         <span
           className={`ml-auto rounded-full px-3 py-1 text-[11px] tracking-[0.12em] ${
             publication.published
-              ? "bg-plum text-white"
-              : "bg-gold-soft text-[#7A5A22]"
+              ? "bg-fill text-white"
+              : "bg-gold-soft text-gold-ink"
           }`}
         >
           {publication.status}
@@ -299,7 +349,7 @@ function PublicationCard({
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded-full border border-line px-4 py-1.5 font-medium text-plum transition-colors hover:border-plum hover:bg-plum hover:text-white"
+            className="inline-flex items-center gap-1 rounded-full border border-line px-4 py-1.5 font-medium text-plum transition-colors hover:border-plum hover:bg-fill hover:text-white"
           >
             {link.label}
             <ArrowUpRight size={14} aria-hidden="true" />
@@ -328,7 +378,7 @@ function PublicationCard({
           aria-hidden={!showCite}
         >
           <div className="relative mt-4 rounded-xl bg-plum-deep p-4 pr-12">
-            <pre className="overflow-x-auto whitespace-pre text-xs leading-5 text-cream">
+            <pre className="overflow-x-auto whitespace-pre text-xs leading-5 text-white/90">
               {publication.bibtex}
             </pre>
             <button
@@ -336,7 +386,7 @@ function PublicationCard({
               onClick={copyBibtex}
               tabIndex={showCite ? 0 : -1}
               aria-label="Copy BibTeX"
-              className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-cream transition-colors hover:bg-white/20"
+              className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-white/90 transition-colors hover:bg-white/20"
             >
               {copied ? <Check size={15} /> : <Copy size={15} />}
             </button>
@@ -381,6 +431,8 @@ function Portrait() {
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [logoIndex, setLogoIndex] = useState(0);
+  const [logoClicks, setLogoClicks] = useState(0);
+  const theme = useTheme();
   const questionIndex = useCycle(curiousQuestions.length, 3800);
   const active = useActiveSection(sectionIds);
 
@@ -411,6 +463,9 @@ function App() {
                 onClick={() => {
                   closeMenu();
                   setLogoIndex((i) => (i + 1) % logoPhrases.length);
+                  const clicks = logoClicks + 1;
+                  setLogoClicks(clicks);
+                  if (clicks % 5 === 0) window.dispatchEvent(new Event(EASTER_EGG_EVENT));
                 }}
                 className="group relative font-serif text-xl italic tracking-tight text-ink"
                 title="click me again"
@@ -471,8 +526,14 @@ function App() {
                     ))}
                   </div>
                 )}
+
+                <div className="ml-4">
+                  <ThemeToggle {...theme} />
+                </div>
               </div>
 
+              <div className="flex items-center gap-2 lg:hidden">
+              <ThemeToggle {...theme} />
               <button
                 type="button"
                 onClick={() => setMenuOpen(!menuOpen)}
@@ -482,6 +543,7 @@ function App() {
               >
                 {menuOpen ? <X size={23} /> : <Menu size={23} />}
               </button>
+              </div>
             </div>
 
             <motion.div
@@ -630,7 +692,7 @@ function App() {
               >
                 <a
                   href="#research"
-                  className="group inline-flex items-center gap-2 rounded-full bg-plum px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_-12px_rgba(99,59,104,0.7)] transition-all hover:-translate-y-0.5 hover:bg-plum-light sm:text-base"
+                  className="group inline-flex items-center gap-2 rounded-full bg-fill px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_-12px_rgba(99,59,104,0.7)] transition-all hover:-translate-y-0.5 hover:bg-plum-light sm:text-base"
                 >
                   Explore My Research
                   <ArrowDown size={18} className="transition-transform group-hover:translate-y-0.5" />
@@ -801,7 +863,7 @@ function App() {
                       aria-hidden="true"
                     />
                     <div className="relative flex items-center justify-between">
-                      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-plum/10 text-plum transition-colors duration-300 group-hover:bg-plum group-hover:text-white">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-plum/10 text-plum transition-colors duration-300 group-hover:bg-fill group-hover:text-white">
                         <Icon size={20} aria-hidden="true" />
                       </span>
                       <span className="font-serif text-2xl text-line transition-colors group-hover:text-gold">
@@ -941,7 +1003,7 @@ function App() {
                     className="absolute left-0 top-8 hidden h-[17px] w-[17px] rounded-full border-[3px] border-paper bg-berry shadow-[0_0_0_1px_var(--color-berry)] md:block"
                     aria-hidden="true"
                   />
-                  <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-plum-deep via-plum to-[#7d2f5f] p-6 text-paper sm:p-8">
+                  <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-plum-deep via-fill to-[#7d2f5f] p-6 text-paper sm:p-8">
                     <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-gold/20 blur-3xl" aria-hidden="true" />
                     <div className="relative flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                       <div>
@@ -986,7 +1048,7 @@ function App() {
                   >
                     <div
                       className={`absolute left-[2px] top-7 hidden h-[13px] w-[13px] rounded-full border-[3px] border-paper shadow-[0_0_0_1px_var(--color-line)] md:block ${
-                        index === 0 ? "bg-plum" : "bg-muted/60"
+                        index === 0 ? "bg-fill" : "bg-muted/60"
                       }`}
                       aria-hidden="true"
                     />
@@ -1055,7 +1117,7 @@ function App() {
                       {group.items.map((item) => (
                         <span
                           key={item}
-                          className="rounded-full border border-line bg-paper px-3 py-1 text-xs text-muted transition-colors hover:border-plum/40 hover:bg-plum hover:text-white"
+                          className="rounded-full border border-line bg-paper px-3 py-1 text-xs text-muted transition-colors hover:border-plum/40 hover:bg-fill hover:text-white"
                         >
                           {item}
                         </span>
@@ -1088,7 +1150,7 @@ function App() {
                 <div className="relative h-full overflow-hidden rounded-2xl border border-plum/20 bg-paper p-6 sm:p-8">
                   <span className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-plum/5" aria-hidden="true" />
                   <div className="relative flex flex-wrap items-center gap-3">
-                    <span className="rounded-full bg-plum px-3 py-1 text-xs font-semibold uppercase tracking-[0.15em] text-white">
+                    <span className="rounded-full bg-fill px-3 py-1 text-xs font-semibold uppercase tracking-[0.15em] text-white">
                       Current
                     </span>
                     <span className="text-xs text-muted">Sep 2026 — Present</span>
@@ -1158,7 +1220,7 @@ function App() {
 
                   <div className="mt-6 inline-flex items-baseline gap-2 rounded-xl bg-gold-soft px-4 py-3">
                     <span className="font-serif text-3xl text-ink">3.86</span>
-                    <span className="text-sm text-[#6B4E1E]">/ 4.00 CGPA</span>
+                    <span className="text-sm text-gold-ink">/ 4.00 CGPA</span>
                   </div>
 
                   <dl className="mt-5 space-y-2 text-sm text-muted">
@@ -1228,7 +1290,7 @@ function App() {
                   <Scribble className="-bottom-3 h-4" delay={0.5} color="var(--color-berry)" />
                 </span>
               </h2>
-              <p className="mt-7 max-w-2xl text-base leading-7 text-cream/80 sm:text-lg sm:leading-8">
+              <p className="mt-7 max-w-2xl text-base leading-7 text-white/80 sm:text-lg sm:leading-8">
                 If you're curious about my research, want to talk about AI agents
                 and software engineering, or just want to say hello, I'd love to
                 hear from you.
@@ -1256,7 +1318,7 @@ function App() {
               </Reveal>
             )}
 
-            <Reveal delay={0.2} className="mt-10 flex items-center gap-3 text-sm text-cream/75">
+            <Reveal delay={0.2} className="mt-10 flex items-center gap-3 text-sm text-white/75">
               <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-50" />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-gold" />
@@ -1265,14 +1327,14 @@ function App() {
             </Reveal>
 
             <footer className="mt-16 border-t border-white/15 pt-6">
-              <div className="flex flex-col gap-3 text-xs text-cream/70 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-3 text-xs text-white/70 sm:flex-row sm:items-center sm:justify-between">
                 <p>© {new Date().getFullYear()} Labiba Farah</p>
-                <p className="font-hand text-lg text-cream/80">
-                  built with curiosity &amp; a little bit of caffeine · thanks for stopping by :)
+                <p className="font-hand text-lg text-white/80">
+                  built with curiosity &amp; a little bit of caffeine · psst, try typing “one more question”
                 </p>
                 <a
                   href="#home"
-                  className="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/20 px-3 py-1.5 text-cream/80 transition-colors hover:border-gold hover:text-gold"
+                  className="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/20 px-3 py-1.5 text-white/80 transition-colors hover:border-gold hover:text-gold"
                 >
                   <ArrowUp size={13} aria-hidden="true" />
                   back to top
@@ -1282,6 +1344,8 @@ function App() {
           </div>
         </section>
       </div>
+      <EasterEgg />
+      <Analytics />
     </MotionConfig>
   );
 }

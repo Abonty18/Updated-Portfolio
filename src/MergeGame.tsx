@@ -103,7 +103,7 @@ const verdicts = [
 function lineClass(kind: "+" | "-" | " ") {
   if (kind === "+") return "bg-teal/25 text-[#CFEAE5]";
   if (kind === "-") return "bg-berry/30 text-[#F6D3E2]";
-  return "text-cream/60";
+  return "text-white/60";
 }
 
 export default function MergeGame() {
@@ -143,7 +143,7 @@ export default function MergeGame() {
     <div className="mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-line bg-cream shadow-[0_24px_50px_-30px_rgba(46,24,50,0.55)]">
       {/* Header */}
       <div className="flex items-center gap-3 border-b border-line bg-paper px-5 py-3.5">
-        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-plum text-white">
+        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-fill text-white">
           <GitPullRequest size={16} aria-hidden="true" />
         </span>
         <div className="min-w-0">
@@ -151,7 +151,7 @@ export default function MergeGame() {
           <p className="text-[11px] text-muted">Human or AI coding agent — you decide.</p>
         </div>
         {!done && (
-          <span className="ml-auto shrink-0 rounded-full bg-gold-soft px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#7A5A22]">
+          <span className="ml-auto shrink-0 rounded-full bg-gold-soft px-2.5 py-0.5 font-mono text-[11px] font-semibold text-gold-ink">
             {index + 1}/{rounds.length}
           </span>
         )}
@@ -185,7 +185,7 @@ export default function MergeGame() {
 
               {/* Diff */}
               <div className="mt-2 overflow-hidden rounded-lg bg-plum-deep">
-                <p className="border-b border-white/10 px-3 py-1.5 font-mono text-[10px] text-cream/60">
+                <p className="border-b border-white/10 px-3 py-1.5 font-mono text-[10px] text-white/60">
                   {round.file}
                 </p>
                 <pre className="overflow-x-auto py-1.5 font-mono text-[11px] leading-5">
@@ -204,7 +204,7 @@ export default function MergeGame() {
                   <button
                     type="button"
                     onClick={() => choose("human")}
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-plum px-4 py-2.5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-plum-light"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-fill px-4 py-2.5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-plum-light"
                   >
                     <User size={15} aria-hidden="true" />
                     Human
@@ -245,7 +245,7 @@ export default function MergeGame() {
                   <button
                     type="button"
                     onClick={next}
-                    className="mt-3 w-full rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-plum"
+                    className="mt-3 w-full rounded-full bg-plum-deep px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-fill"
                   >
                     {index === rounds.length - 1 ? "See my score" : "Next PR →"}
                   </button>

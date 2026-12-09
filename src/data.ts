@@ -8,12 +8,14 @@
  * Personal links. Leave a value as "" to hide it —
  * nothing renders as a placeholder "#" link.
  *  - cv: drop the PDF into /public and set e.g. "/Labiba_Farah_CV.pdf"
+ *  - email: e.g. your Queen's address — shows in the navbar and Contact
  */
 export const links = {
   email: "",
   github: "https://github.com/Abonty18",
   linkedin: "https://www.linkedin.com/in/labiba-farah-b28b881aa",
   cv: "",
+  orcid: "", // e.g. "https://orcid.org/0000-0000-0000-0000"
   scholar:
     "https://scholar.google.ca/citations?hl=en&user=pU5C9AkAAAAJ&view_op=list_works",
 };

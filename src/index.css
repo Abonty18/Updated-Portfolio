@@ -17,11 +17,15 @@
   --color-plum: #633b68;
   --color-plum-light: #7a4b80;
   --color-plum-deep: #2e1832;
+  /* solid plum used behind white text (buttons, badges) */
+  --color-fill: #633b68;
 
   --color-berry: #a3336b;
   --color-berry-soft: #f5e1ea;
   --color-gold: #c99a4b;
   --color-gold-soft: #f6ead3;
+  /* readable text on gold-soft */
+  --color-gold-ink: #7a5a22;
   --color-teal: #3f6f6b;
   --color-teal-soft: #e1ecea;
 
@@ -41,6 +45,36 @@
       transform: translateX(-50%);
     }
   }
+}
+
+/* =====================================================
+   DARK MODE — same family, flipped: deep plum night
+   background, lilac/berry text accents, warm gold.
+   Toggled by adding .dark to <html>.
+===================================================== */
+.dark {
+  color-scheme: dark;
+
+  --color-cream: #1c121e;
+  --color-paper: #241826;
+  --color-sand: #2f2232;
+  --color-line: #3b2d3f;
+
+  --color-plum: #c79bd0;
+  --color-plum-light: #8c5a93;
+  --color-plum-deep: #120a14;
+  --color-fill: #7a4b80;
+
+  --color-berry: #e783b4;
+  --color-berry-soft: #3a1d2c;
+  --color-gold: #d9b26a;
+  --color-gold-soft: #3a2e1a;
+  --color-gold-ink: #e8cc94;
+  --color-teal: #86c2ba;
+  --color-teal-soft: #1b3331;
+
+  --color-ink: #f3ecf2;
+  --color-muted: #b9adbb;
 }
 
 /* Base styles live in a layer so Tailwind utilities
@@ -84,6 +118,14 @@
   a {
     color: inherit;
     text-decoration: none;
+  }
+
+  body,
+  section,
+  header {
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
   }
 
   ::selection {
