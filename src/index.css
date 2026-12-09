@@ -1,0 +1,108 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap");
+
+@import "tailwindcss";
+
+/* =====================================================
+   PALETTE — cream & plum, with accents pulled from
+   the portrait: berry (dress), ochre gold (background
+   light), teal (background shade), silver (necklace).
+===================================================== */
+
+@theme {
+  --color-cream: #f6f3ee;
+  --color-paper: #fffcf8;
+  --color-sand: #ede6dd;
+  --color-line: #ded7d0;
+
+  --color-plum: #633b68;
+  --color-plum-light: #7a4b80;
+  --color-plum-deep: #2e1832;
+
+  --color-berry: #a3336b;
+  --color-berry-soft: #f5e1ea;
+  --color-gold: #c99a4b;
+  --color-gold-soft: #f6ead3;
+  --color-teal: #3f6f6b;
+  --color-teal-soft: #e1ecea;
+
+  --color-ink: #201c22;
+  --color-muted: #6c656d;
+
+  --font-serif: "DM Serif Display", Georgia, serif;
+  --font-hand: "Caveat", "Comic Sans MS", cursive;
+
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* Base styles live in a layer so Tailwind utilities
+   (e.g. text-white on a link) always win. */
+@layer base {
+  :root {
+    font-family:
+      "Inter",
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+    color: var(--color-ink);
+    background: var(--color-cream);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background: var(--color-cream);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: var(--color-berry);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-berry);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+}
