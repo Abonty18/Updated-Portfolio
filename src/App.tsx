@@ -58,7 +58,7 @@ const h2Class =
   "max-w-3xl text-3xl leading-[1.1] tracking-tight text-ink sm:text-4xl lg:text-[44px]";
 
 const leadClass =
-  "mt-5 max-w-2xl text-base leading-7 text-muted sm:text-lg sm:leading-8";
+  "mt-5 max-w-2xl text-base leading-7 text-muted sm:text-lg sm:leading-8 text-justify hyphens-auto";
 
 const interestIcons = [Bot, BarChart3, GitPullRequest, History, HeartHandshake, Brain];
 
@@ -338,7 +338,7 @@ function PublicationCard({
 
       <p className="mt-2 text-sm italic text-plum">{publication.venue}</p>
 
-      <p className="mt-4 max-w-3xl text-sm leading-6 text-muted sm:text-base sm:leading-7">
+      <p className="mt-4 max-w-3xl text-sm leading-6 text-muted sm:text-base sm:leading-7 text-justify hyphens-auto">
         {publication.description}
       </p>
 
@@ -644,7 +644,7 @@ function App() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.25 }}
-                className="mt-8 max-w-xl space-y-3 text-base leading-7 text-muted sm:text-lg sm:leading-8"
+                className="mt-8 max-w-xl space-y-3 text-base leading-7 text-muted sm:text-lg sm:leading-8 text-justify hyphens-auto"
               >
                 <p>
                   I'm a graduate researcher at Queen's University exploring how
@@ -743,7 +743,7 @@ function App() {
                   </span>
                 </h2>
 
-                <div className="mt-8 max-w-2xl space-y-5 text-base leading-7 text-muted sm:text-lg sm:leading-8">
+                <div className="mt-8 max-w-2xl space-y-5 text-base leading-7 text-muted sm:text-lg sm:leading-8 text-justify hyphens-auto">
                   <p>
                     I'm doing my MASc in Electrical and Computer Engineering at
                     Queen's University, where I'm part of the{" "}
@@ -873,7 +873,7 @@ function App() {
                     <h3 className="relative mt-4 text-xl leading-snug text-ink">
                       {interest.title}
                     </h3>
-                    <p className="relative mt-2 text-sm leading-6 text-muted">
+                    <p className="relative mt-2 text-sm leading-6 text-muted text-justify hyphens-auto">
                       {interest.description}
                     </p>
                   </motion.li>
@@ -960,7 +960,7 @@ function App() {
                   <h4 className="mt-2 font-serif text-xl text-ink transition-colors group-hover:text-berry">
                     {project.title}
                   </h4>
-                  <p className="mt-2 text-sm leading-6 text-muted">
+                  <p className="mt-2 text-sm leading-6 text-muted text-justify hyphens-auto">
                     {project.description}
                   </p>
                   <p className="mt-4 text-xs font-medium text-plum/80">
@@ -1069,7 +1069,7 @@ function App() {
                           {experience.location}
                         </span>
                       </div>
-                      <p className="mt-4 max-w-3xl text-sm leading-6 text-muted">
+                      <p className="mt-4 max-w-3xl text-sm leading-6 text-muted text-justify hyphens-auto">
                         {experience.description}
                       </p>
                       <div className="mt-4 flex flex-wrap gap-2">
@@ -1197,7 +1197,7 @@ function App() {
                         </li>
                       ))}
                     </ul>
-                    <p className="mt-4 text-sm leading-6 text-muted">
+                    <p className="mt-4 text-sm leading-6 text-muted text-justify hyphens-auto">
                       A mix that mirrors my interests: software engineering, AI,
                       and human-centered computing.
                     </p>
@@ -1290,7 +1290,7 @@ function App() {
                   <Scribble className="-bottom-3 h-4" delay={0.5} color="var(--color-berry)" />
                 </span>
               </h2>
-              <p className="mt-7 max-w-2xl text-base leading-7 text-white/80 sm:text-lg sm:leading-8">
+              <p className="mt-7 max-w-2xl text-base leading-7 text-white/80 sm:text-lg sm:leading-8 text-justify hyphens-auto">
                 If you're curious about my research, want to talk about AI agents
                 and software engineering, or just want to say hello, I'd love to
                 hear from you.
