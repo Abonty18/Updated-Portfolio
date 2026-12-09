@@ -31,7 +31,6 @@ import {
   affiliationLinks,
   coursework,
   curiousQuestions,
-  currentResearch,
   currentRole,
   earlierProjects,
   experiences,
@@ -820,67 +819,6 @@ function App() {
               })}
             </ol>
 
-            <Reveal className="mt-16">
-              <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-                <h3 className="text-2xl tracking-tight text-ink sm:text-3xl">
-                  What I'm exploring <span className="text-berry">right now</span>
-                </h3>
-                <p className="inline-flex items-center gap-2 text-sm text-muted">
-                  <span className="relative flex h-2 w-2" aria-hidden="true">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-berry opacity-50" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-berry" />
-                  </span>
-                  Ongoing work — not yet published.
-                </p>
-              </div>
-            </Reveal>
-
-            <div className="mt-8 space-y-5">
-              {currentResearch.map((project, index) => (
-                <motion.article
-                  key={project.title}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.6, delay: index * 0.06 }}
-                  className="relative overflow-hidden rounded-2xl border border-line bg-paper p-6 pl-8 transition-colors hover:border-plum/25 sm:p-8 sm:pl-10"
-                >
-                  <span className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-plum via-berry to-gold" aria-hidden="true" />
-
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span className="inline-flex items-center gap-2 rounded-full bg-teal-soft px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-teal">
-                      <span className="h-1.5 w-1.5 rounded-full bg-teal" aria-hidden="true" />
-                      {project.status}
-                    </span>
-                    <span className="text-xs text-muted">{project.affiliation}</span>
-                  </div>
-
-                  <h4 className="mt-4 font-serif text-xl leading-snug text-ink sm:text-2xl">
-                    {project.title}
-                  </h4>
-
-                  <div className="mt-4 grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:gap-10">
-                    <p className="text-sm leading-6 text-muted sm:text-base sm:leading-7">
-                      {project.description}
-                    </p>
-                    <div className="rounded-xl bg-cream p-4">
-                      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-berry">
-                        My part
-                      </p>
-                      <p className="mt-2 text-sm leading-6 text-muted">
-                        {project.contribution}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {project.areas.map((area) => (
-                      <Tag key={area}>{area}</Tag>
-                    ))}
-                  </div>
-                </motion.article>
-              ))}
-            </div>
           </div>
         </section>
 
