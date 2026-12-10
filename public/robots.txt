@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://labiba-farah.vercel.app/sitemap.xml
+Sitemap: https://labibafarah.vercel.app/sitemap.xml
