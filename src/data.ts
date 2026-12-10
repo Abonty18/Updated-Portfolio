@@ -265,6 +265,7 @@ export const earlierProjects = [
     description:
       "A resource-sharing platform where students ask questions, find project teammates, and explore research papers. I designed and built the frontend.",
     technologies: ["React", "Chakra UI"],
+    link: "https://github.com/SHresTho12/iut_edumate",
   },
   {
     title: "Hobbyists",
@@ -272,6 +273,7 @@ export const earlierProjects = [
     description:
       "A blog and community platform for people with shared hobbies. I built the frontend and wired it to the backend and database.",
     technologies: ["React", "Material UI", "Tailwind CSS", "Node.js", "Express"],
+    link: "https://github.com/Abonty18/hobbyists",
   },
   {
     title: "Angry Spartan",
@@ -279,6 +281,20 @@ export const earlierProjects = [
     description:
       "A game inspired by the Battle of Thermopylae. I drew the illustrations and character animations in GIMP.",
     technologies: ["GIMP", "Illustration", "Animation"],
+  },
+];
+
+/* ---------- Awards ---------- */
+
+export const awards = [
+  {
+    year: "2023",
+    title: "Winner — FOREWARN Disaster Hackathon 1.0",
+    project: "ReliefChain",
+    description:
+      "A blockchain-based platform for more transparent, efficient, and accountable distribution of disaster relief aid. Organized by FOREWARN Bangladesh with Open Mapping Hub – Asia Pacific and the Humanitarian OpenStreetMap Team (HOT).",
+    team: "with Ahsan Habib, Priyanka Maheru, Maman Yusuf Khan, Mahmuda Nayem, and Ishrar Tanjim",
+    link: "https://startnetwork.org/forewarn-disaster-hackathon-10-bangladesh",
   },
 ];
 

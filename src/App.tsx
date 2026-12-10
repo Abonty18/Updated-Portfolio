@@ -24,6 +24,7 @@ import {
   Moon,
   Quote,
   Sun,
+  Trophy,
   X,
 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
@@ -32,6 +33,7 @@ import { Analytics } from "@vercel/analytics/react";
 import {
   academicProjects,
   affiliationLinks,
+  awards,
   coursework,
   curiousQuestions,
   currentRole,
@@ -963,9 +965,24 @@ function App() {
                   <p className="mt-2 text-sm leading-6 text-muted text-justify hyphens-auto">
                     {project.description}
                   </p>
-                  <p className="mt-4 text-xs font-medium text-plum/80">
-                    {project.technologies.join(" · ")}
-                  </p>
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-xs font-medium text-plum/80">
+                      {project.technologies.join(" · ")}
+                    </p>
+                    {"link" in project && project.link && (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${project.title} on GitHub`}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-plum transition-colors hover:text-berry"
+                      >
+                        <FaGithub size={14} aria-hidden="true" />
+                        Code
+                        <ArrowUpRight size={12} aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
                 </motion.article>
               ))}
             </div>
@@ -1236,6 +1253,40 @@ function App() {
                 </div>
               </Reveal>
             </div>
+
+            {/* Awards */}
+            {awards.map((award) => (
+              <Reveal key={award.title} className="mt-5">
+                <div className="relative overflow-hidden rounded-2xl border border-gold/40 bg-paper p-6 sm:p-8">
+                  <span className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-gold/15 blur-2xl" aria-hidden="true" />
+                  <div className="relative flex flex-col gap-5 sm:flex-row sm:items-start">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gold-soft text-gold-ink">
+                      <Trophy size={22} aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink">
+                        Award · {award.year}
+                      </p>
+                      <h3 className="mt-2 text-xl leading-snug text-ink sm:text-2xl">
+                        {award.title}
+                      </h3>
+                      <p className="mt-1 text-sm font-medium text-plum">
+                        Project: {award.project}
+                      </p>
+                      <p className="mt-3 max-w-3xl text-sm leading-6 text-muted text-justify hyphens-auto">
+                        {award.description}
+                      </p>
+                      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                        <p className="text-xs text-muted">Team project {award.team}.</p>
+                        <ExternalLink href={award.link} className="text-sm">
+                          Announcement
+                        </ExternalLink>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
 
             {/* Affiliations */}
             <Reveal className="mt-5">
