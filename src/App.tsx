@@ -942,6 +942,40 @@ function App() {
               </p>
             </Reveal>
 
+            {/* Awards */}
+            {awards.map((award) => (
+              <Reveal key={award.title} className="mt-10">
+                <div className="relative overflow-hidden rounded-2xl border border-gold/40 bg-paper p-6 sm:p-8">
+                  <span className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-gold/15 blur-2xl" aria-hidden="true" />
+                  <div className="relative flex flex-col gap-5 sm:flex-row sm:items-start">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gold-soft text-gold-ink">
+                      <Trophy size={22} aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink">
+                        Award · {award.year}
+                      </p>
+                      <h3 className="mt-2 text-xl leading-snug text-ink sm:text-2xl">
+                        {award.title}
+                      </h3>
+                      <p className="mt-1 text-sm font-medium text-plum">
+                        Project: {award.project}
+                      </p>
+                      <p className="mt-3 max-w-3xl text-sm leading-6 text-muted text-justify hyphens-auto">
+                        {award.description}
+                      </p>
+                      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                        <p className="text-xs text-muted">Team project {award.team}.</p>
+                        <ExternalLink href={award.link} className="text-sm">
+                          Announcement
+                        </ExternalLink>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+
             <Reveal className="mt-12">
               <h3 className="font-hand text-3xl text-berry">earlier builds · undergrad</h3>
             </Reveal>
@@ -956,9 +990,17 @@ function App() {
                   transition={{ duration: 0.5, delay: index * 0.05 }}
                   className="group rounded-2xl border border-dashed border-plum/25 bg-paper/60 p-6 transition-all duration-300 hover:border-solid hover:border-plum/30 hover:bg-paper"
                 >
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
-                    {project.category}
-                  </p>
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
+                      {project.category}
+                    </p>
+                    {awards.some((award) => award.project === project.title) && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-gold-soft px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-gold-ink">
+                        <Trophy size={11} aria-hidden="true" />
+                        Winner
+                      </span>
+                    )}
+                  </div>
                   <h4 className="mt-2 font-serif text-xl text-ink transition-colors group-hover:text-berry">
                     {project.title}
                   </h4>
@@ -1253,40 +1295,6 @@ function App() {
                 </div>
               </Reveal>
             </div>
-
-            {/* Awards */}
-            {awards.map((award) => (
-              <Reveal key={award.title} className="mt-5">
-                <div className="relative overflow-hidden rounded-2xl border border-gold/40 bg-paper p-6 sm:p-8">
-                  <span className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-gold/15 blur-2xl" aria-hidden="true" />
-                  <div className="relative flex flex-col gap-5 sm:flex-row sm:items-start">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gold-soft text-gold-ink">
-                      <Trophy size={22} aria-hidden="true" />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink">
-                        Award · {award.year}
-                      </p>
-                      <h3 className="mt-2 text-xl leading-snug text-ink sm:text-2xl">
-                        {award.title}
-                      </h3>
-                      <p className="mt-1 text-sm font-medium text-plum">
-                        Project: {award.project}
-                      </p>
-                      <p className="mt-3 max-w-3xl text-sm leading-6 text-muted text-justify hyphens-auto">
-                        {award.description}
-                      </p>
-                      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                        <p className="text-xs text-muted">Team project {award.team}.</p>
-                        <ExternalLink href={award.link} className="text-sm">
-                          Announcement
-                        </ExternalLink>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
 
             {/* Affiliations */}
             <Reveal className="mt-5">
