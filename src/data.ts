@@ -8,10 +8,13 @@
  * Personal links. Leave a value as "" to hide it —
  * nothing renders as a placeholder "#" link.
  *  - cv: drop the PDF into /public and set e.g. "/Labiba_Farah_CV.pdf"
- *  - email: e.g. your Queen's address — shows in the navbar and Contact
+ *  - emails: the first one is used for the navbar mail icon; all show in Contact
  */
 export const links = {
-  email: "",
+  emails: [
+    { address: "labiba.farah@queensu.ca", label: "Queen's University" },
+    { address: "labibafarah@iut-dhaka.edu", label: "IUT" },
+  ],
   github: "https://github.com/Abonty18",
   linkedin: "https://www.linkedin.com/in/labiba-farah-b28b881aa",
   cv: "",
@@ -224,10 +227,16 @@ export const academicProjects = [
   },
   {
     course: "ELEC 872 · AI and Interactive Systems",
-    title: "Epiderm — Affective Computing",
+    title: "Recognizing Empathy in Supportive Replies",
     description:
-      "A course project exploring emotion recognition and affective computing with artificial intelligence and machine learning.",
-    tags: ["Affective Computing", "Emotion Recognition", "Machine Learning"],
+      "A text-based affective computing project on recognizing empathy in supportive replies. It compares three machine-learning methods on the public Reddit portion of the EPITOME dataset, and builds an interactive prototype where people can revise a reply and see how the model's assessment of its empathy changes.",
+    tags: [
+      "Affective Computing",
+      "Empathy Detection",
+      "NLP",
+      "Machine Learning",
+      "Interactive Prototype",
+    ],
   },
   {
     course: "ELEC 876 · Software Reengineering",

@@ -166,7 +166,7 @@ const socialLinks = [
   { href: links.linkedin, label: "LinkedIn", icon: <FaLinkedin size={19} />, external: true },
   { href: links.scholar, label: "Google Scholar", icon: <SiGooglescholar size={18} />, external: true },
   { href: links.orcid, label: "ORCID", icon: <SiOrcid size={18} />, external: true },
-  { href: links.email ? `mailto:${links.email}` : "", label: "Email", icon: <Mail size={19} />, external: false },
+  { href: links.emails.length ? `mailto:${links.emails[0].address}` : "", label: "Email", icon: <Mail size={19} />, external: false },
 ].filter((link) => link.href);
 
 const navLinks = [
@@ -1348,10 +1348,38 @@ function App() {
               </p>
             </Reveal>
 
+            {links.emails.length > 0 && (
+              <Reveal delay={0.05} className="mt-10">
+                <div className="grid gap-3 sm:grid-cols-2 lg:max-w-3xl">
+                  {links.emails.map((email) => (
+                    <a
+                      key={email.address}
+                      href={`mailto:${email.address}`}
+                      className="group flex items-center gap-4 rounded-2xl border border-white/15 bg-white/5 p-4 backdrop-blur transition-all hover:-translate-y-0.5 hover:border-gold/60 hover:bg-white/10"
+                    >
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold transition-colors group-hover:bg-gold group-hover:text-plum-deep">
+                        <Mail size={19} aria-hidden="true" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
+                          {email.label}
+                        </span>
+                        <span className="mt-0.5 block break-all text-sm font-medium text-white sm:text-base">
+                          {email.address}
+                        </span>
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </Reveal>
+            )}
+
             {socialLinks.length > 0 && (
-              <Reveal delay={0.1} className="mt-10">
+              <Reveal delay={0.1} className="mt-4">
                 <div className="flex flex-wrap gap-3">
-                  {socialLinks.map((link) => (
+                  {socialLinks
+                    .filter((link) => link.label !== "Email")
+                    .map((link) => (
                     <a
                       key={link.label}
                       href={link.href}
@@ -1361,7 +1389,7 @@ function App() {
                       className="group inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold text-white backdrop-blur transition-all hover:-translate-y-0.5 hover:border-gold hover:bg-gold hover:text-plum-deep"
                     >
                       <span className="text-gold transition-colors group-hover:text-plum-deep">{link.icon}</span>
-                      {link.label === "Email" ? links.email : link.label}
+                      {link.label}
                       <ArrowUpRight size={15} className="opacity-60" aria-hidden="true" />
                     </a>
                   ))}
