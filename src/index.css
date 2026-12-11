@@ -80,6 +80,32 @@
 /* Base styles live in a layer so Tailwind utilities
    (e.g. text-white on a link) always win. */
 @layer base {
+  /* Cat cursor on mouse/trackpad devices */
+  @media (pointer: fine) {
+    html {
+      cursor: url("/cursor-cat.png") 4 2, auto;
+    }
+    a,
+    button,
+    [role="button"],
+    summary,
+    label[for],
+    select {
+      cursor: url("/cursor-paw.png") 16 3, pointer;
+    }
+    input,
+    textarea {
+      cursor: text;
+    }
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
   :root {
     font-family:
       "Inter",

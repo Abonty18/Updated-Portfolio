@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   AnimatePresence,
   motion,
@@ -20,12 +20,10 @@ import {
   HeartHandshake,
   History,
   Mail,
-  Menu,
   Moon,
   Quote,
   Sun,
   Trophy,
-  X,
 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { SiGooglescholar, SiOrcid } from "react-icons/si";
@@ -46,7 +44,7 @@ import {
   skills,
   type Publication,
 } from "./data";
-import MergeGame from "./MergeGame";
+import Mascot from "./Mascot";
 import EasterEgg, { EASTER_EGG_EVENT } from "./EasterEgg";
 
 /* =====================================================
@@ -170,13 +168,14 @@ const socialLinks = [
 ].filter((link) => link.href);
 
 const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Research", href: "#research" },
-  { label: "Publications", href: "#publications" },
-  { label: "Projects", href: "#projects" },
-  { label: "Experience", href: "#experience" },
-  { label: "Education", href: "#education" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", short: "Home", href: "#home" },
+  { label: "About", short: "About", href: "#about" },
+  { label: "Research", short: "Research", href: "#research" },
+  { label: "Publications", short: "Papers", href: "#publications" },
+  { label: "Projects", short: "Projects", href: "#projects" },
+  { label: "Experience", short: "Work", href: "#experience" },
+  { label: "Education", short: "Study", href: "#education" },
+  { label: "Contact", short: "Contact", href: "#contact" },
 ];
 
 /* =====================================================
@@ -427,11 +426,148 @@ function Portrait() {
 }
 
 /* =====================================================
+   EMAIL CARD — click to copy
+===================================================== */
+
+function EmailCard({ address, label }: { address: string; label: string }) {
+  const [copied, setCopied] = useState(false);
+
+  const copy = async () => {
+    let ok: boolean;
+    try {
+      await navigator.clipboard.writeText(address);
+      ok = true;
+    } catch {
+      // Older / restricted browsers: fall back to a temporary text field
+      const field = document.createElement("textarea");
+      field.value = address;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      }
+      field.remove();
+    }
+    if (ok) {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } else {
+      window.location.href = `mailto:${address}`;
+    }
+  };
+
+  return (
+    <div className="group flex items-center gap-2 rounded-2xl border border-white/15 bg-white/5 p-2 pr-3 backdrop-blur transition-all hover:-translate-y-0.5 hover:border-gold/60 hover:bg-white/10">
+      <button
+        type="button"
+        onClick={copy}
+        className="flex min-w-0 flex-1 items-center gap-4 rounded-xl p-2 text-left"
+        aria-label={`Copy ${address}`}
+      >
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold transition-colors group-hover:bg-gold group-hover:text-plum-deep">
+          {copied ? <Check size={19} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
+        </span>
+        <span className="min-w-0">
+          <span className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
+            {label}
+            <AnimatePresence>
+              {copied && (
+                <motion.span
+                  initial={{ opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  className="rounded-full bg-gold px-2 py-0.5 text-[10px] tracking-wider text-plum-deep"
+                  role="status"
+                >
+                  copied!
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </span>
+          <span className="mt-0.5 block break-all text-sm font-medium text-white sm:text-base">
+            {address}
+          </span>
+        </span>
+      </button>
+      <a
+        href={`mailto:${address}`}
+        aria-label={`Write an email to ${address}`}
+        title="Open in your mail app"
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white/60 transition-colors hover:bg-white/10 hover:text-gold"
+      >
+        <Mail size={17} aria-hidden="true" />
+      </a>
+    </div>
+  );
+}
+
+/* =====================================================
+   BOTTOM NAV — floating pill
+===================================================== */
+
+function BottomNav({ active }: { active: string }) {
+  const listRef = useRef<HTMLDivElement>(null);
+
+  // Keep the active item visible when the pill scrolls sideways on phones
+  useEffect(() => {
+    const list = listRef.current;
+    const item = list?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (!list || !item) return;
+    const target = item.offsetLeft - list.clientWidth / 2 + item.clientWidth / 2;
+    list.scrollTo({ left: target, behavior: "smooth" });
+  }, [active]);
+
+  return (
+    <motion.nav
+      aria-label="Sections"
+      initial={{ y: 80, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ delay: 0.6, type: "spring", stiffness: 220, damping: 24 }}
+      className="fixed bottom-4 left-1/2 z-50 w-max max-w-[calc(100vw-1.5rem)] -translate-x-1/2"
+    >
+      <div
+        ref={listRef}
+        className="no-scrollbar flex items-center gap-0.5 overflow-x-auto rounded-full border border-line bg-paper/85 p-1.5 shadow-[0_18px_40px_-18px_rgba(46,24,50,0.55)] backdrop-blur-xl"
+      >
+        {navLinks.map((link) => {
+          const id = link.href.slice(1);
+          const isActive = active === id || (!active && id === "home");
+          return (
+            <a
+              key={link.href}
+              href={link.href}
+              aria-current={isActive ? "true" : undefined}
+              className={`relative shrink-0 rounded-full px-3.5 py-2 text-[13px] font-medium transition-colors sm:px-4 sm:text-sm ${
+                isActive ? "text-white" : "text-muted hover:text-plum"
+              }`}
+            >
+              {isActive && (
+                <motion.span
+                  layoutId="bottom-nav-pill"
+                  className="absolute inset-0 rounded-full bg-fill"
+                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                />
+              )}
+              <span className="relative sm:hidden">{link.short}</span>
+              <span className="relative hidden sm:inline">{link.label}</span>
+            </a>
+          );
+        })}
+      </div>
+    </motion.nav>
+  );
+}
+
+/* =====================================================
    APP
 ===================================================== */
 
 function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [logoIndex, setLogoIndex] = useState(0);
   const [logoClicks, setLogoClicks] = useState(0);
   const theme = useTheme();
@@ -440,8 +576,6 @@ function App() {
 
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 25 });
-
-  const closeMenu = () => setMenuOpen(false);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -458,12 +592,11 @@ function App() {
         ===================================================== */}
 
         <header className="fixed left-0 right-0 top-0 z-50 border-b border-line/70 bg-cream/85 backdrop-blur-xl">
-          <nav className="mx-auto max-w-6xl px-6" aria-label="Main">
+          <nav className="mx-auto max-w-6xl px-6" aria-label="Site">
             <div className="flex h-[68px] items-center justify-between">
               <a
                 href="#home"
                 onClick={() => {
-                  closeMenu();
                   setLogoIndex((i) => (i + 1) % logoPhrases.length);
                   const clicks = logoClicks + 1;
                   setLogoClicks(clicks);
@@ -487,32 +620,9 @@ function App() {
                 </AnimatePresence>
               </a>
 
-              <div className="hidden items-center gap-1 lg:flex">
-                {navLinks.map((link) => {
-                  const isActive = active === link.href.slice(1);
-                  return (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      aria-current={isActive ? "true" : undefined}
-                      className={`relative rounded-full px-3 py-1.5 text-sm transition-colors ${
-                        isActive ? "text-plum" : "text-muted hover:text-plum"
-                      }`}
-                    >
-                      {isActive && (
-                        <motion.span
-                          layoutId="nav-pill"
-                          className="absolute inset-0 rounded-full bg-plum/10"
-                          transition={{ type: "spring", stiffness: 350, damping: 30 }}
-                        />
-                      )}
-                      <span className="relative">{link.label}</span>
-                    </a>
-                  );
-                })}
-
+              <div className="flex items-center gap-1">
                 {socialLinks.length > 0 && (
-                  <div className="ml-3 flex items-center gap-4 border-l border-line pl-5">
+                  <div className="mr-2 hidden items-center gap-4 sm:flex">
                     {socialLinks.map((link) => (
                       <a
                         key={link.label}
@@ -529,67 +639,17 @@ function App() {
                   </div>
                 )}
 
-                <div className="ml-4">
+                <div className="ml-2">
                   <ThemeToggle {...theme} />
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 lg:hidden">
-              <ThemeToggle {...theme} />
-              <button
-                type="button"
-                onClick={() => setMenuOpen(!menuOpen)}
-                aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-                aria-expanded={menuOpen}
-                className="flex h-10 w-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-sand lg:hidden"
-              >
-                {menuOpen ? <X size={23} /> : <Menu size={23} />}
-              </button>
-              </div>
             </div>
-
-            <motion.div
-              initial={false}
-              animate={{ height: menuOpen ? "auto" : 0, opacity: menuOpen ? 1 : 0 }}
-              className="overflow-hidden lg:hidden"
-            >
-              <div className="border-t border-line py-4">
-                <div className="flex flex-col">
-                  {navLinks.map((link) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      onClick={closeMenu}
-                      tabIndex={menuOpen ? 0 : -1}
-                      className="border-b border-line/60 py-3 text-base text-muted transition-colors hover:text-plum"
-                    >
-                      {link.label}
-                    </a>
-                  ))}
-                </div>
-
-                {socialLinks.length > 0 && (
-                  <div className="flex items-center gap-5 pt-4">
-                    {socialLinks.map((link) => (
-                      <a
-                        key={link.label}
-                        href={link.href}
-                        tabIndex={menuOpen ? 0 : -1}
-                        {...(link.external
-                          ? { target: "_blank", rel: "noopener noreferrer" }
-                          : {})}
-                        aria-label={link.label}
-                        className="text-muted transition-colors hover:text-plum"
-                      >
-                        {link.icon}
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </motion.div>
           </nav>
         </header>
+
+        {/* Floating bottom navigation */}
+        <BottomNav active={active} />
 
         {/* =====================================================
             HERO
@@ -756,15 +816,6 @@ function App() {
                       className="font-medium text-ink underline decoration-berry/40 decoration-2 underline-offset-4 hover:text-plum"
                     >
                       MUSE Lab
-                    </a>{" "}
-                    and work with{" "}
-                    <a
-                      href={affiliationLinks.supervisor}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-medium text-ink underline decoration-berry/40 decoration-2 underline-offset-4 hover:text-plum"
-                    >
-                      Dr. Mariam Guizani
                     </a>
                     .
                   </p>
@@ -792,17 +843,14 @@ function App() {
                 </div>
               </Reveal>
 
-              {/* Mini game */}
+              {/* Mascot */}
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.6 }}
               >
-                <p className="mb-3 text-center font-hand text-2xl text-berry">
-                  take a break — play a round?
-                </p>
-                <MergeGame />
+                <Mascot />
               </motion.div>
             </div>
 
@@ -1227,10 +1275,6 @@ function App() {
                       <dt className="font-medium text-ink">Lab:</dt>
                       <dd>MUSE Lab — Moving Intelligent User-Centric Software Engineering</dd>
                     </div>
-                    <div className="flex flex-wrap gap-x-2">
-                      <dt className="font-medium text-ink">Supervisor:</dt>
-                      <dd>Dr. Mariam Guizani</dd>
-                    </div>
                   </dl>
 
                   <div className="mt-6 border-t border-line pt-5">
@@ -1360,23 +1404,7 @@ function App() {
               <Reveal delay={0.05} className="mt-10">
                 <div className="grid gap-3 sm:grid-cols-2 lg:max-w-3xl">
                   {links.emails.map((email) => (
-                    <a
-                      key={email.address}
-                      href={`mailto:${email.address}`}
-                      className="group flex items-center gap-4 rounded-2xl border border-white/15 bg-white/5 p-4 backdrop-blur transition-all hover:-translate-y-0.5 hover:border-gold/60 hover:bg-white/10"
-                    >
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold transition-colors group-hover:bg-gold group-hover:text-plum-deep">
-                        <Mail size={19} aria-hidden="true" />
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
-                          {email.label}
-                        </span>
-                        <span className="mt-0.5 block break-all text-sm font-medium text-white sm:text-base">
-                          {email.address}
-                        </span>
-                      </span>
-                    </a>
+                    <EmailCard key={email.address} {...email} />
                   ))}
                 </div>
               </Reveal>
@@ -1413,7 +1441,7 @@ function App() {
               Currently researching, building, and learning in Kingston.
             </Reveal>
 
-            <footer className="mt-16 border-t border-white/15 pt-6">
+            <footer className="mt-16 border-t border-white/15 pb-20 pt-6">
               <div className="flex flex-col gap-3 text-xs text-white/70 sm:flex-row sm:items-center sm:justify-between">
                 <p>© {new Date().getFullYear()} Labiba Farah</p>
                 <p className="font-hand text-lg text-white/80">

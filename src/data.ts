@@ -27,7 +27,6 @@ export const affiliationLinks = {
   queens: "https://www.queensu.ca/",
   ece: "https://smithengineering.queensu.ca/ece/",
   muse: "https://muselabqueensu.github.io/",
-  supervisor: "https://muselabqueensu.github.io/mariamguizani.html",
   iut: "https://www.iutoic-dhaka.edu/",
   iutCse: "https://cse.iutoic-dhaka.edu/",
 };
