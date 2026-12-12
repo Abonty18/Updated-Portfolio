@@ -771,11 +771,11 @@ function App() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.45 }}
-                className="mt-7 flex flex-wrap gap-3"
+                className="mt-7 grid gap-3 sm:flex sm:flex-wrap"
               >
                 <a
                   href="#research"
-                  className="group inline-flex items-center gap-2 rounded-full bg-fill px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_-12px_rgba(99,59,104,0.7)] transition-all hover:-translate-y-0.5 hover:bg-plum-light sm:text-base"
+                  className="group inline-flex items-center justify-center gap-2 rounded-full border border-transparent sm:min-w-[240px] bg-fill px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_-12px_rgba(99,59,104,0.7)] transition-all hover:-translate-y-0.5 hover:bg-plum-light sm:text-base"
                 >
                   Explore My Research
                   <ArrowDown size={18} className="transition-transform group-hover:translate-y-0.5" />
@@ -783,7 +783,7 @@ function App() {
 
                 <a
                   href="#publications"
-                  className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-6 py-3 text-sm font-semibold text-ink transition-all hover:-translate-y-0.5 hover:border-berry/50 hover:text-berry sm:text-base"
+                  className="inline-flex items-center justify-center gap-2 rounded-full sm:min-w-[240px] border border-line bg-paper px-6 py-3 text-sm font-semibold text-ink transition-all hover:-translate-y-0.5 hover:border-berry/50 hover:text-berry sm:text-base"
                 >
                   View Publications
                 </a>
@@ -792,7 +792,7 @@ function App() {
                   <a
                     href={links.cv}
                     download
-                    className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-6 py-3 text-sm font-semibold text-ink transition-all hover:-translate-y-0.5 hover:border-berry/50 hover:text-berry sm:text-base"
+                    className="inline-flex items-center justify-center gap-2 rounded-full sm:min-w-[240px] border border-line bg-paper px-6 py-3 text-sm font-semibold text-ink transition-all hover:-translate-y-0.5 hover:border-berry/50 hover:text-berry sm:text-base"
                   >
                     <Download size={17} />
                     Download CV

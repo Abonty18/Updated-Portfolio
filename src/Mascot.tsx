@@ -16,7 +16,7 @@ const lines = [
   "she's based in Kingston, Ontario. it gets cold. I stay inside.",
   "am I an AI agent? I'd rather not say.",
   "psst — try typing “one more question” anywhere on this page.",
-  "click the logo at the top a few times. just saying.",
+  "see the little phrase at the top left? click it five times for a surprise.",
   "my tail is a question mark. it's a lifestyle.",
   "she builds things in React and Python. I knock them off tables.",
 ];
