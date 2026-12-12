@@ -45,6 +45,7 @@ import {
   researchInterests,
   skills,
   type Publication,
+  type PublicationKind,
 } from "./data";
 import Mascot from "./Mascot";
 import EasterEgg, { EASTER_EGG_EVENT } from "./EasterEgg";
@@ -307,6 +308,8 @@ function PublicationCard({
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-medium uppercase tracking-[0.18em]">
         <span className="text-plum">{publication.year}</span>
         <span className="text-line" aria-hidden="true">·</span>
+        <span className="font-semibold text-berry">{publication.kind}</span>
+        <span className="text-line" aria-hidden="true">·</span>
         <span className="text-muted">{publication.type}</span>
         <span
           className={`ml-auto rounded-full px-3 py-1 text-[11px] tracking-[0.12em] ${
@@ -503,6 +506,81 @@ function EmailCard({ address, label }: { address: string; label: string }) {
       >
         <Mail size={17} aria-hidden="true" />
       </a>
+    </div>
+  );
+}
+
+/* =====================================================
+   PUBLICATION LIST — filter by kind
+===================================================== */
+
+const publicationKinds: PublicationKind[] = ["Journal", "Conference", "Preprint", "Dataset"];
+
+function PublicationList() {
+  const [kind, setKind] = useState<"All" | PublicationKind>("All");
+
+  // Only offer kinds that have at least one entry
+  const options: ("All" | PublicationKind)[] = [
+    "All",
+    ...publicationKinds.filter((k) => publications.some((p) => p.kind === k)),
+  ];
+  const count = (k: "All" | PublicationKind) =>
+    k === "All" ? publications.length : publications.filter((p) => p.kind === k).length;
+  const shown = kind === "All" ? publications : publications.filter((p) => p.kind === kind);
+
+  return (
+    <div className="mt-10">
+      <div
+        role="group"
+        aria-label="Filter publications by type"
+        className="no-scrollbar inline-flex max-w-full gap-0.5 overflow-x-auto rounded-full border border-line bg-cream p-1.5"
+      >
+        {options.map((k) => {
+          const isActive = kind === k;
+          return (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setKind(k)}
+              aria-pressed={isActive}
+              className="relative shrink-0 whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-medium sm:px-4 sm:text-sm"
+            >
+              {isActive && (
+                <motion.span
+                  layoutId="publication-kind"
+                  className="absolute inset-0 rounded-full bg-fill"
+                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                />
+              )}
+              <span
+                className={`relative transition-colors ${
+                  isActive ? "text-white" : "text-muted hover:text-plum"
+                }`}
+              >
+                {k === "All" ? "All" : k === "Dataset" ? "Datasets" : `${k}s`}{" "}
+                <span className="tabular-nums opacity-60">{count(k)}</span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <motion.div layout className="mt-8 space-y-5">
+        <AnimatePresence mode="popLayout" initial={false}>
+          {shown.map((publication, index) => (
+            <motion.div
+              key={publication.title}
+              layout
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.98 }}
+              transition={{ duration: 0.3 }}
+            >
+              <PublicationCard publication={publication} index={index} />
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </motion.div>
     </div>
   );
 }
@@ -969,7 +1047,8 @@ function App() {
                     Research, <span className="text-plum">written down.</span>
                   </h2>
                   <p className={leadClass}>
-                    Papers and preprints on software debugging, privacy, and NLP.
+                    Journal articles, preprints, and datasets on software debugging,
+                    privacy, and NLP.
                   </p>
                 </div>
 
@@ -986,11 +1065,7 @@ function App() {
               </div>
             </Reveal>
 
-            <div className="mt-12 space-y-5">
-              {publications.map((publication, index) => (
-                <PublicationCard key={publication.title} publication={publication} index={index} />
-              ))}
-            </div>
+            <PublicationList />
           </div>
         </section>
 

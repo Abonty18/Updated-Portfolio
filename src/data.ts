@@ -120,8 +120,13 @@ export const currentResearch = [
 
 /* ---------- Publications ---------- */
 
+/** Output kinds used by the filter in the Publications section.
+ *  A kind only shows up as a filter once at least one entry uses it. */
+export type PublicationKind = "Journal" | "Conference" | "Preprint" | "Dataset";
+
 export type Publication = {
   title: string;
+  kind: PublicationKind;
   authors: string[];
   venue: string;
   year: string;
@@ -138,6 +143,7 @@ export const publications: Publication[] = [
   {
     title:
       "NLP Techniques for Software Debugging Tasks: A Systematic Literature Review Covering Bug Report Analysis, Bug Reproduction, and Localization",
+    kind: "Journal",
     authors: [
       "Lutfun Nahar Lota",
       "Tarannum Shaila Zaman",
@@ -178,6 +184,7 @@ export const publications: Publication[] = [
   {
     title:
       "SENSOR: An ML-Enhanced Online Annotation Tool to Uncover Privacy Concerns from User Reviews in Social-Media Applications",
+    kind: "Preprint",
     authors: [
       "Labiba Farah",
       "Mohammad Ridwan Kabir",
@@ -204,6 +211,32 @@ export const publications: Publication[] = [
   archivePrefix = {arXiv},
   primaryClass  = {cs.SE},
   url           = {https://arxiv.org/abs/2507.10640}
+}`,
+  },
+  {
+    title:
+      "Annotated Dataset for User Review Classification in the Privacy Domain for Social Media Applications",
+    kind: "Dataset",
+    authors: ["Labiba Farah", "Mohammad Ridwan Kabir", "Shohel Ahmed"],
+    venue: "Zenodo",
+    year: "2025",
+    type: "Software Privacy · User Reviews",
+    status: "Published dataset",
+    published: true,
+    description:
+      "The labelled dataset accompanying SENSOR: 16,000 Google Play reviews from seven social media apps (Instagram, Facebook, WhatsApp, Snapchat, X, Facebook Lite, and Line), filtered for potentially privacy-related content and annotated for privacy-related review classification.",
+    links: [
+      { label: "Zenodo", href: "https://zenodo.org/records/15852840" },
+      { label: "DOI", href: "https://doi.org/10.5281/zenodo.15852840" },
+    ],
+    bibtex: `@dataset{farah_2025_15852840,
+  author    = {Farah, Labiba and Kabir, Mohammad Ridwan and Ahmed, Shohel},
+  title     = {Annotated Dataset for User Review Classification in the Privacy Domain for Social Media Applications},
+  month     = jul,
+  year      = {2025},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.15852840},
+  url       = {https://doi.org/10.5281/zenodo.15852840}
 }`,
   },
 ];
